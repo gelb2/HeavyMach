@@ -70,7 +70,7 @@ Galaxy에서 보스 구간을 예열한 뒤 45초간 사격했다. SurfaceFlinge
 - 장시간 발열·메모리와 블루투스 오디오 장치 전환.
 - 배포용 서명과 release APK. 지금 설치한 일반·치트 APK는 최적화한 debug 서명 빌드다.
 
-[현재 과제](usability-todo.md#2026-10-26-후속-타이틀android-apk) · [개발 계획](android-port-plan-20261026.md) · [문서 목차](index.md)
+[현재 과제](usability-todo.md#2026-10-26-후속-타이틀android-apk) · [개발 계획](android-port-plan-20261026.md) · [문서 목차](README.md)
 
 ## 2-1 진입 업그레이드 오류 수정
 
