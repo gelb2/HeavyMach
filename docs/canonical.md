@@ -29,6 +29,10 @@ Apple 플랫폼 공용 모듈·native Mac·키보드 요구는 2026-10-26 사용
 
 현행 문서 목록은 document-map의 current_documents다. 나머지 조사·과거 구현·회고는 증거로 읽는다. 과거 기록에 “최신”이라고 쓰여 있어도 current-status의 후속 소스·기기·날짜 확인을 대신하지 않는다.
 
+## Firebase 네이티브 앱 배포
+
+집 밖에서 iPhone·iPad·Galaxy에 정식판과 치트판을 설치하는 Firebase App Distribution은 도입 계획이다. [공용 배포 정본](https://github.com/gelb2/ProjectGameDev/blob/main/docs/native-app-distribution.md)에서 최초 설정, CLI 업로드 및 설치 검사를 찾는다. iOS는 `HeavyMachRestored`과 `HeavyMachValidation`를 서로 다른 앱으로 등록한다. 정식·치트의 현재 Android 개발 서명 키를 판본별로 보존한다. [iOS 스킴과 앱 ID](../iOS/project.yml) · [Android 판본과 앱 ID](../Android/app/build.gradle.kts) · [TODO](usability-todo.md#native-app-distribution)
+
 ## 비교 대상
 
 - 원작: HeavyMach 1.13 ARMv6 IPA. 식별 SHA와 원본 위치는 [출처](source-provenance.md).
