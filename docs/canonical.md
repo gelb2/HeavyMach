@@ -34,7 +34,7 @@ Apple 플랫폼 공용 모듈·native Mac·키보드 요구는 2026-10-26 사용
 - 원작: HeavyMach 1.13 ARMv6 IPA. 식별 SHA와 원본 위치는 [출처](source-provenance.md).
 - 정상 비교 실행본: `Compatibility/compat-source/fresh-port/20-touchHLE-src/touchHLE` 및 보존된 앱. 사용자가 같은 아이폰에서 프레임 드랍 없이 동작했다고 확인했다.
 - 복원 제품: `Sources/Core/` C++20, `Sources/iOS/` Objective-C++. 원본 개발 소스를 확보한 것으로 표현하지 않는다.
-- 일반 앱: `HeavyMachRestored`, `com.gelb2.heavymach.restored`, 표시 이름 Heavy Mach 1, `HM_VALIDATION=0`.
+- 일반 앱: `HeavyMachRestored`, `com.gelb2.heavymach.restored`, 표시 이름 HeavyMach, `HM_VALIDATION=0`.
 - 치트 검증 앱: `HeavyMachValidation`, `com.gelb2.heavymach.validation`, `HM_VALIDATION=1`. 저장·조건 설정·방향 버튼을 일반 앱과 분리한다.
 
 ## 변경 규칙
@@ -70,7 +70,7 @@ Apple 플랫폼 공용 모듈·native Mac·키보드 요구는 2026-10-26 사용
 
 ## 웹(WebAssembly) 빌드 — 2026-10-28
 
-fastutlego가 `porting/wasm`에서 웹 빌드를 작성해 PR #24로 기여했다. `Sources/Core`를 그대로 소비하고 iOS 플랫폼 계층의 번역인 `Sources/Web`, 빌드 구성 `Web/`을 사용한다. 그래픽은 WebGL2에서 GLES 1.1 상태를 재현하고 음향은 Emscripten OpenAL, 저장은 IndexedDB의 HvM.dat다. 일반 앱만 대상이며 치트 웹 빌드는 없다. 관련 업무는 document-map의 web을 읽는다. [이식 문서](web-port-20261028.md).
+fastutlego가 `porting/wasm`에서 웹 빌드를 작성해 PR #24로 기여했다. `Sources/Core`를 그대로 소비하고 iOS 플랫폼 계층의 번역인 `Sources/Web`, 빌드 구성 `Web/`을 사용한다. 그래픽은 WebGL2에서 GLES 1.1 상태를 재현하고 음향은 Emscripten OpenAL, 저장은 IndexedDB의 HvM.dat다. 초기 기여 범위는 일반 웹 앱이었다. 현재 Web/CMakeLists.txt의 HM_WEB_VALIDATION으로 별도 치트 빌드를 만들며 저장과 치트 명령을 분리한다. [웹 빌드 설정](../Web/CMakeLists.txt) · [치트 실행 검사](../Web/tests/kamov-eurofighter-validation.mjs) · [최신 배포와 확인 범위](current-status.md#2026-11-29-정식판-앱-이름) [이식 문서](web-port-20261028.md).
 
 
 ## Tauri·웹 확장 계획 — 2026-10-31
