@@ -1,5 +1,14 @@
 # 버그 수정·사용성 개선 과제
 
+<a id="native-app-distribution"></a>
+
+## Firebase 네이티브 앱 배포 — 2026-11-30
+
+- [x] 정식·치트의 앱 ID와 빌드 경로를 대조했다. Firebase CLI로 등록·그룹 지정·업로드가 가능한 범위와 첫 기기 등록 조건을 정리했다. [공용 배포 정본](https://github.com/gelb2/ProjectGameDev/blob/main/docs/native-app-distribution.md)
+- [ ] Firebase 프로젝트·테스터를 확정하고, iPhone·iPad용 Ad Hoc 서명과 기존 Android 서명을 점검한다.
+- [ ] 집 밖 네트워크에서 세 기기의 정식·치트 설치와 업데이트, 기존 저장, 에셋·음향 로드를 확인한다.
+
+
 ## HM-APP-DISPLAY-NAME — 정식판 이름을 HeavyMach로 변경
 
 - [x] iOS·iPadOS, Android, 네이티브 Mac, Tauri Mac, 웹·PWA에서 정식판 이름을 `HeavyMach`로 맞춘다.
