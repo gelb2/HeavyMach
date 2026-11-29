@@ -127,6 +127,8 @@ build/lux-formation/probe > build/lux-formation/trace.csv
 ```
 
 
+<a id="implementation"></a>
+
 ## X·Y 배치 적용과 기기 검사
 
 `fix/lux-formation-xy`에서 생성 배치와 진입 목적지를 수정했다. 가로 간격은140, 세로 간격은70이다. 2·4·6·8대에 맞는 배치를 `FighterWave` 데이터에 두고, 생성점과 목적지에 같은 상대 좌표를 사용한다. 앞 기체가 먼저 감속해 뒤 기체가 따라붙던 현상을 없앴다. 화면 밖 생성, 기존 진입 속도, 진입 후 공중 적 AI, 무장·내구력·수량은 유지했다.

@@ -140,13 +140,13 @@
     },
     "docs/public/implementation-status.md": {
       "english": "docs/en/public/implementation-status.md",
-      "source_sha256": "dd5559fa083a3eb13e426cdb873f5277ac27e18669a300f97f46ccf1ca1412b2",
-      "english_sha256": "0851c519f494fdc72c2cb3e0c81d76b40f6f0d8ecb733b29e306199ac2e272b6",
+      "source_sha256": "e7e5b5d8389485dc3de18e2cf1c7b3e8a212d85fa563f70107b93bf58f5b3c67",
+      "english_sha256": "e7ea89768ccf476628013770876f13da44c61e3ba41a5b1850d8fbfde5df00e2",
       "reviewed_numeric_difference": {
         "source_only": {
-          "11": 2,
-          "2": 1,
+          "11": 1,
           "3": 4,
+          "2": 1,
           "10": 1,
           "4": 2
         },
@@ -154,7 +154,7 @@
           "13": 1
         }
       },
-      "review_note": "2026-11-09: reviewed hotfix release entry and current download-link updates in both languages; existing author text preserved."
+      "review_note": "2026-11-09: reviewed hotfix release entry and current download-link updates in both languages; existing author text preserved. 2026-11-29: verified release tag, product and Pages revisions and APK availability in both languages."
     },
     "docs/public/build-and-install.md": {
       "english": "docs/en/public/build-and-install.md",

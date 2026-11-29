@@ -4,7 +4,11 @@
 [한국어](implementation-status.md) | [English](../en/public/implementation-status.md)
 <!-- language-nav:end -->
 
-2026년 11월 2일 main 기준이다. 최신 정식 릴리스 태그 **v0.17**은 Apple·Android 앱을 포함한다. 이후 main에는 웹/PWA 공개, Tauri Mac 앱, 공용 복원 코드와 게임 버튼 교체가 추가됐다. v0.18 태그는 아직 없다.
+## 현행 배포 · 2026-11-29
+
+정식 앱 표시 이름은 HeavyMach다. 현재 릴리스 `app-display-name-20261129`는 제품 커밋 `5c1cbdde`에서 Android 정식·치트 APK와 Tauri Mac ZIP을 제공한다. iPhone·iPad와 네이티브 Mac 앱은 Xcode 소스로 빌드한다. 운영 PWA의 게임 파일은 `3a2db5d8ac3cea52`이며 Pages 커밋은 `8c92522a`다.
+
+아래 표의 실행 결과는 해당 기기에서 당시 확인한 범위다. 최신 이름과 배포 근거는 [현재 상태](../current-status.md#2026-11-29-정식판-앱-이름)에서 확인할 수 있다. [릴리스와 다운로드](https://github.com/gelb2/HeavyMach/releases/tag/app-display-name-20261129)
 
 ## 플랫폼별 상태
 
@@ -12,9 +16,9 @@
 |---|---|---|
 | iPhone·iPad | 일반·치트 앱, 전투·HUD 편집·복원 코드, 실제 기기 복원·재시작 | Xcode 소스 빌드. 장시간 발열·일부 표시시간 검사 남음 |
 | 네이티브 Mac | AppKit 일반·치트 앱, 키보드 전투·복원 코드·종료 | Xcode 소스 빌드. 11월 2일 프레임 처리시간 기준 실패 |
-| Android | 일반·치트 APK, Galaxy 유선·무선 설치, 전투·복원·재시작 | Gradle/Android Studio 소스 빌드. 배포 서명·태블릿·장시간 검사 남음 |
+| Android | 일반·치트 APK, Galaxy 유선·무선 설치, 전투·복원·재시작 | GitHub의 개발 서명 APK 또는 Gradle 소스 빌드. 태블릿·장시간 검사 남음 |
 | 웹/PWA | 공개 주소 플레이·설치·오프라인 재시작·복원 코드 | [GitHub Pages](https://gelb2.github.io/HeavyMach/) 공개. 실제 장기 미접속 보존 검사 남음 |
-| Tauri Mac | 로컬 앱 빌드, 전투·OS 백업·자기 코드 복원·재시작·종료 | [Tauri Mac 다운로드](https://github.com/gelb2/HeavyMach/releases/tag/new-unit-hotfix-20261109) 제공. ad-hoc 서명·공증 미완료 |
+| Tauri Mac | 로컬 앱 빌드, 전투·OS 백업·자기 코드 복원·재시작·종료 | [Tauri Mac 다운로드](https://github.com/gelb2/HeavyMach/releases/tag/app-display-name-20261129) 제공. ad-hoc 서명·공증 미완료 |
 | Tauri Windows | 개발 계획 | Windows 빌드·실행·배포 미완료 |
 
 [설치와 실행](build-and-install.md) · [플랫폼별 검사](validation.md)
@@ -65,9 +69,9 @@ HUD 편집·복원·키 설정의 추가 버튼을 원작의 그림·눌림·입
 
 ## 배포와 버전
 
-웹/PWA는 현재 main에서 빌드해 [GitHub Pages](https://gelb2.github.io/HeavyMach/)에 게시했다. Tauri Mac은 [소스에서 빌드](../../Desktop/Tauri/README.md)할 수 있으며 [Tauri Mac 다운로드](https://github.com/gelb2/HeavyMach/releases/tag/new-unit-hotfix-20261109) ZIP도 제공한다. 공증은 남아 있다.
+웹/PWA는 위 제품 커밋에서 빌드해 [GitHub Pages](https://gelb2.github.io/HeavyMach/)에 게시했다. Tauri Mac은 [소스에서 빌드](../../Desktop/Tauri/README.md)할 수 있으며 [Tauri Mac 다운로드](https://github.com/gelb2/HeavyMach/releases/tag/app-display-name-20261129) ZIP도 제공한다. 공증은 남아 있다.
 
-저장소는 2026-10-28 공개했다. 통합 보고 사이트는 소유자 로그인으로 열람한다. Git 태그는 v0.9~v0.17이며, v0.17 Releases에서 소스·자원 압축본을 받을 수 있다. iPhone·iPad·Mac 앱은 Xcode에서 빌드해 설치한다. 새 clone은 Git/LFS 자원으로 빌드한다. v0.9는 자원 등록 이전 태그이므로 당시 코드를 빌드할 때 자원 준비가 추가로 필요하다. [설치](build-and-install.md) · [버전 복원](../repository-management.md)
+저장소는 2026-10-28 공개했다. 통합 보고 사이트는 소유자 로그인으로 열람한다. v0.17은 당시 소스·자원 압축본을 제공한 릴리스다. iPhone·iPad·Mac 앱은 Xcode에서 빌드해 설치한다. 새 clone은 Git/LFS 자원으로 빌드한다. v0.9는 자원 등록 이전 태그이므로 당시 코드를 빌드할 때 자원 준비가 추가로 필요하다. [설치](build-and-install.md) · [버전 복원](../repository-management.md)
 
 ## Android 구현 · 2026-10-30
 
