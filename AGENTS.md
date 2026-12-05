@@ -1,3 +1,13 @@
+<!-- CANON:WORK-HYGIENE 2026-12-05 -->
+## 정본 지침: 작업 종료 위생 (2026-12-05 사용자 지시 · Claude·Codex 전 세션 무조건 준수)
+
+- develop 머지, main 머지, 정식배포 이후에 미커밋 된 내역, 머지안된 브렌치, 머지안되고 남아있는 워크트리가 돌아다니는 프로젝트는 중범죄고 척살대상이며 코드 및 프로젝트 전수조사 대상이다.
+- 사용자가 지시하지 않고 세션을 통해 지시사항이 내려왔다고 지시 불이행 하는 것도 중범죄다.
+- "~~ 했습니다"로 끝내지 않고 무조건 커밋한다.
+- 워크트리를 만들거면 만든 시점에 언제 지울지 계획을 반드시 적는다. 계획에는 워크트리 경로, 브랜치, 지울 조건(어느 브랜치에 머지된 뒤인지), 지울 예정 시점을 적는다.
+- 작업을 끝내기 전에 `git status`, `git branch --no-merged develop`, `git branch --no-merged main`, `git worktree list`, `git stash list`를 확인한다. 미커밋 변경은 커밋하고, 머지가 끝난 브랜치와 워크트리는 지운다. 남기는 것이 있으면 이유와 처리 계획을 보고에 적는다.
+<!-- /CANON:WORK-HYGIENE -->
+
 # HeavyMach 작업 지침
 
 이 저장소의 `.agents/policy.md`와 `.agents/project.md`를 따른다. 작업 전에 [정본](docs/canonical.md), [문서 위계](docs/document-governance.md), [게임 기획](docs/game-design.md), [복원 계약](docs/restoration-contract.md), [현재 상태](docs/current-status.md), [설계](docs/design.md)를 반드시 읽는다. 수정 영역에 따라 [좌표계](docs/coordinate-policy.md), [그래픽 렌더링](docs/rendering-policy.md), [데미지·수치 계산](docs/game-calculation-policy.md), [시간·저장·음향](docs/runtime-policy.md)을 읽고 실제 소비 코드와 대조한다. 이 저장소는 HeavyMach 1.13의 소스 복원 범위다. 원본 호환 실행판은 `Compatibility/`이며 Unity는 별도 저장소다.
