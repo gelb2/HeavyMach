@@ -1,3 +1,13 @@
+<!-- CANON:WORK-HYGIENE 2026-12-05 -->
+## 정본 지침: 작업 종료 위생 (2026-12-05 사용자 지시 · Claude·Codex 전 세션 무조건 준수)
+
+- develop 머지, main 머지, 정식배포 이후에 미커밋 된 내역, 머지안된 브렌치, 머지안되고 남아있는 워크트리가 돌아다니는 프로젝트는 중범죄고 척살대상이며 코드 및 프로젝트 전수조사 대상이다.
+- 사용자가 지시하지 않고 세션을 통해 지시사항이 내려왔다고 지시 불이행 하는 것도 중범죄다.
+- "~~ 했습니다"로 끝내지 않고 무조건 커밋한다.
+- 워크트리를 만들거면 만든 시점에 언제 지울지 계획을 반드시 적는다. 계획에는 워크트리 경로, 브랜치, 지울 조건(어느 브랜치에 머지된 뒤인지), 지울 예정 시점을 적는다.
+- 작업을 끝내기 전에 `git status`, `git branch --no-merged develop`, `git branch --no-merged main`, `git worktree list`, `git stash list`를 확인한다. 미커밋 변경은 커밋하고, 머지가 끝난 브랜치와 워크트리는 지운다. 남기는 것이 있으면 이유와 처리 계획을 보고에 적는다.
+<!-- /CANON:WORK-HYGIENE -->
+
 # HeavyMach 작업 지침
 
 이 저장소의 `.agents/policy.md`와 `.agents/project.md`를 따른다. 작업 전에 [정본](docs/canonical.md), [문서 위계](docs/document-governance.md), [게임 기획](docs/game-design.md), [복원 계약](docs/restoration-contract.md), [현재 상태](docs/current-status.md), [설계](docs/design.md)를 반드시 읽는다. 수정 영역에 따라 [좌표계](docs/coordinate-policy.md), [그래픽 렌더링](docs/rendering-policy.md), [데미지·수치 계산](docs/game-calculation-policy.md), [시간·저장·음향](docs/runtime-policy.md)을 읽고 실제 소비 코드와 대조한다. 이 저장소는 HeavyMach 1.13의 소스 복원 범위다. 원본 호환 실행판은 `Compatibility/`이며 Unity는 별도 저장소다.
@@ -45,3 +55,15 @@
 - 웹 기여(PR #24, fastutlego): HeavyMach 웹(WebAssembly) 이식은 `porting/wasm`에서 진행한다. `docs/web-port-20261028.md`와 `document_contract.py plan --task web`을 읽는다. 웹 빌드는 `Sources/Core`를 그대로 쓰고 `Sources/Web`·`Web/`만 추가한다. 헤드리스 자동 검사와 실제 휴대폰 확인을 구분한다.
 
 - 사용자 지시(2026-10-31): Tauri Mac·순수 웹 배포·Tauri Windows 개발에서는 기여자 웹 구현과 후속 수정 3건(업그레이드 정지·저장 복구·GPU 복구)을 포함한 `Web/`·`Sources/Web/` 및 기존 Apple·Android·공용 코어·자원·빌드/검사 도구를 수정하지 않는다. 새 실행기·백업은 `Desktop/Tauri/`, 새 웹 배포는 `Distribution/Web/`에서 구현한다. 기존 웹 저장을 바꾸지 않고 별도 OS 백업·시작 전 복구를 연결한다. 생성된 HTML/JS 패치·원본 함수 재정의로 이 조건을 우회하지 않는다. 보호 파일의 내용·추가/삭제·경로와 포함한 게임 산출물 해시를 검사한다. 수정이 필요하면 정확한 파일과 이유를 먼저 보고한다. [개발 계획](docs/desktop-web-plan-20261031.md)을 따른다.
+
+## 로컬 잔여물 금지 (사용자 지시 2026-12-04)
+
+- develop 병합, main 병합, 정식 배포가 끝난 뒤에도 로컬에만 남은 커밋·브랜치·워크트리가 있는 프로젝트는 코드·문서·브랜치를 모두 전수 진단한다.
+- 병합된 워크트리는 삭제한다.
+- 커밋·브랜치·워크트리를 로컬에만 두는 것을 절대 허용하지 않는다.
+
+## 안전 연극·책임 회피 금지 (사용자 지시 2026-12-13)
+
+- 지킨다: 백엔드·웹 취약점 방어, 시크릿 관리, 외부 LLM API·불필요한 백엔드 인프라로 사용자 비용이 폭증하는 일 예방. 묻지 않고 확인하고 고친다.
+- 1%라도 금지: 시키지 않은 법률 검토·관공서 질의·확인 절차, 사용자에게 결정·확인을 넘기는 질문, "만일을 위해" 붙이는 검사·대기·보류, 결정을 미루는 "확인 필요" 항목, 책임을 덜려고 붙이는 주의·면책·전제 문장.
+- 판단이 서면 실행하고 결과만 보고한다. 사용자만 정할 일(돈, 계정, 사용자 소유물)만 한 줄로 묻는다. 에이전트·Codex 지시서에도 이 절을 넣는다. 글쓰기 기준은 `.agents/skills/write-project-text/SKILL.md`.
