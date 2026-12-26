@@ -1,0 +1,6 @@
+# 원본 분석 도구 REA. 이 컴퓨터의 경로 값은 Git에서 제외한 .env.rea에 둔다.
+[mcp_servers.rea]
+command = "/bin/sh"
+args = ["-c", 'exec "$(git rev-parse --show-toplevel)/tools/run-rea.sh" mcp']
+startup_timeout_sec = 30
+tool_timeout_sec = 450

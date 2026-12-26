@@ -31,8 +31,8 @@ def extract(raw,op,addr):
  return d
 class Client:
  def __init__(self):
-  cfg=tomllib.loads(Path('/Users/sokol/.codex/config.toml').read_text())['mcp_servers']['rea'];env=os.environ.copy();env.update(cfg.get('env',{}));self.seq=0;self.q=queue.Queue()
-  self.p=subprocess.Popen([cfg['command'],*cfg.get('args',[])],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=(OUT/'export.stderr').open('a'),text=True,bufsize=1,env=env)
+  cfg=tomllib.loads((ROOT/'.codex/config.toml').read_text())['mcp_servers']['rea'];env=os.environ.copy();env.update(cfg.get('env',{}));self.seq=0;self.q=queue.Queue()
+  self.p=subprocess.Popen([cfg['command'],*cfg.get('args',[])],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=(OUT/'export.stderr').open('a'),text=True,bufsize=1,env=env,cwd=ROOT)
   def reader():
    for line in self.p.stdout:
     try:self.q.put(json.loads(line))

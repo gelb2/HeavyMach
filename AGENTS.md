@@ -8,6 +8,19 @@
 - 작업을 끝내기 전에 `git status`, `git branch --no-merged develop`, `git branch --no-merged main`, `git worktree list`, `git stash list`를 확인한다. 미커밋 변경은 커밋하고, 머지가 끝난 브랜치와 워크트리는 지운다. 남기는 것이 있으면 이유와 처리 계획을 보고에 적는다.
 <!-- /CANON:WORK-HYGIENE -->
 
+## 지침·스킬·에이전트·훅은 이 저장소에서 관리한다 (사용자 지시 2026-12-26)
+
+> 앞으로 전역에 지침, 스킬, 에이전트, 훅 등 그 어떤 것도 작성이나 추가하지 마라. 각 레포에서 관리해 그냥
+
+## 전역에서 옮겨 온 규칙 — 2026-12-26
+
+- 사용자 지시(2026-12-05): "크롬으로 테스트 했으면 크롬 종료를 무조건 하라고 해라 - 사유. 용량문제"
+- 세션 판단: 테스트로 띄운 Chrome은 성공·실패·취소와 관계없이 정상 종료하고 남은 프로세스가 없는지 확인한다. 강제 종료는 정상 종료가 안 될 때만 쓴다. 사용자의 Chrome 창과 다른 세션이 띄운 Chrome은 종료하지 않는다.
+- 세션 판단: iOS 시뮬레이터와 Android 가상 기기는 있는 기기를 다시 쓰고, 끝나면 종료한다. 새로 만든 기기는 시험 증거를 옮긴 뒤 자기가 만든 것만 삭제한다.
+- 세션 판단: 산출물 구조가 바뀌면 `~/Library/Application Support/MacStorageGuardian/owner-answers/HeavyMach.json`의 `delete`(지워도 되는 경로)와 `keep`(지우면 안 되는 경로)을 실제 경로로 고친다. Mac Storage Guardian은 `delete`에 적힌 경로를 영구 삭제한다.
+- 세션 판단: 사용자 지시를 줄이거나, 예외를 두거나, 다른 방법으로 바꾸지 않는다. 지시대로 안 되면 바꾸기 전에 어느 지시가 왜 안 되는지 말하고 나머지 일은 계속한다. 안 한 것과 다르게 한 것은 보고 맨 앞에 적는다.
+- 세션 판단: 문서에 사용자 지시를 적을 때는 사용자의 말과 날짜를 그대로 옮기고, 세션이 정한 것은 "세션 판단"이라고 적는다. 둘이 부딪히면 사용자 지시를 따른다.
+
 # HeavyMach 작업 지침
 
 이 저장소의 `.agents/policy.md`와 `.agents/project.md`를 따른다. 작업 전에 [정본](docs/canonical.md), [문서 위계](docs/document-governance.md), [게임 기획](docs/game-design.md), [복원 계약](docs/restoration-contract.md), [현재 상태](docs/current-status.md), [설계](docs/design.md)를 반드시 읽는다. 수정 영역에 따라 [좌표계](docs/coordinate-policy.md), [그래픽 렌더링](docs/rendering-policy.md), [데미지·수치 계산](docs/game-calculation-policy.md), [시간·저장·음향](docs/runtime-policy.md)을 읽고 실제 소비 코드와 대조한다. 이 저장소는 HeavyMach 1.13의 소스 복원 범위다. 원본 호환 실행판은 `Compatibility/`이며 Unity는 별도 저장소다.

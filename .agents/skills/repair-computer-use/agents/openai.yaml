@@ -1,0 +1,4 @@
+interface:
+  display_name: "화면 조작 연결 복구"
+  short_description: "macOS 화면 조작 연결 오류를 진단하고 복구 결과를 실제 도구로 확인합니다"
+  default_prompt: "$repair-computer-use로 화면 조작 연결 오류를 진단하고 복구한 뒤 원래 작업을 재개해."
