@@ -1,9 +1,10 @@
 import json,subprocess,selectors,time,tomllib,os,sys
 from pathlib import Path
-ROOT=Path(__file__).resolve().parent.parent/'Resources/Evidence'
-cfg=tomllib.loads(Path('/Users/sokol/.codex/config.toml').read_text())['mcp_servers']['rea']
+REPO=Path(__file__).resolve().parent.parent
+ROOT=REPO/'Resources/Evidence'
+cfg=tomllib.loads((REPO/'.codex/config.toml').read_text())['mcp_servers']['rea']
 env=os.environ.copy();env.update(cfg.get('env',{}))
-p=subprocess.Popen([cfg['command'],*cfg['args']],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=(ROOT/'mcp-check.stderr').open('w'),text=True,bufsize=1,env=env)
+p=subprocess.Popen([cfg['command'],*cfg['args']],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=(ROOT/'mcp-check.stderr').open('w'),text=True,bufsize=1,env=env,cwd=REPO)
 s=selectors.DefaultSelector(); s.register(p.stdout,selectors.EVENT_READ)
 def send(obj):
  p.stdin.write(json.dumps(obj)+'\n');p.stdin.flush()
