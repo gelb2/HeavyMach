@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "rea": {
+      "command": "/bin/sh",
+      "args": [
+        "-c",
+        "exec \"$(git rev-parse --show-toplevel)/tools/run-rea.sh\" mcp"
+      ]
+    }
+  }
+}
